@@ -34,7 +34,7 @@ The registry is called before the language model. If a rule matches, the pipelin
 
 Two kinds of registry appeared in the pipeline these notes come from.
 
-**Known miscategorisations.** A registry of chains and categories that had been mis-tagged a specific way by upstream classifiers, with the corrected classification. The rationale records what the mis-tagging looked like and the reasoning for the correction.
+**Known miscategorizations.** A registry of chains and categories that had been mis-tagged a specific way by upstream classifiers, with the corrected classification. The rationale records what the mis-tagging looked like and the reasoning for the correction.
 
 **Known false-positive patterns.** A registry of chains for which an earlier false-positive filter had been too aggressive, and had been removing records that should have been kept. The rationale records the shape of record that was being removed and why it should be kept.
 
@@ -61,7 +61,7 @@ The alternative, a changelog or a wiki with no link back to the code, fails beca
 
 ## Market context as structured input, not as prompt
 
-Pipelines that span multiple countries or regions encounter per-market rules that cannot be ignored and cannot be generalised: a country whose address format inverts street-first and number-first; a market where "holding entity" records masquerade as retail records; a region where upstream data coverage is weak enough that provisional records are a legitimate signal rather than noise.
+Pipelines that span multiple countries or regions encounter per-market rules that cannot be ignored and cannot be generalized: a country whose address format inverts street-first and number-first; a market where "holding entity" records masquerade as retail records; a region where upstream data coverage is weak enough that provisional records are a legitimate signal rather than noise.
 
 The reflex is to put those rules in the model's prompt as a long multi-section preamble. That has the two failure modes already discussed: the model drifts, and the preamble grows past the point of usefulness.
 
@@ -71,7 +71,7 @@ The context record is a configuration file, not a sentence embedded in a prompt.
 
 ## When the system must stop and ask
 
-Not every record can be resolved by a registry and not every record should be handed to a language model. Some records require a human judgement call that no amount of local knowledge can shortcut.
+Not every record can be resolved by a registry and not every record should be handed to a language model. Some records require a human judgment call that no amount of local knowledge can shortcut.
 
 The pattern that worked is an archetype attached to the record at intake time. A record whose archetype is "requires human review" skips every automation layer and goes straight to a punch-list for the operator to look at by hand. The archetype is derived from signals that are deterministic: the presence of specific metadata, the absence of required fields, the collision with a known structural pattern. Once set, no later layer may override it.
 
@@ -99,6 +99,6 @@ Registries also need their own form of review. A rule that fires on a record is 
 
 ## Example
 
-[`example.py`](example.py) implements a registry on a small synthetic dataset. A set of records is loaded. A registry of two rules, a known miscategorisation and a known false-positive pattern, is consulted before any language-model stand-in runs. Rules that fire write to an audit log that includes the originating incident identifier. Records that no rule matches proceed to a dummy LLM stand-in that routes some to accept and some to needs-review based on a signal the registry does not know about.
+[`example.py`](example.py) implements a registry on a small synthetic dataset. A set of records is loaded. A registry of two rules, a known miscategorization and a known false-positive pattern, is consulted before any language-model stand-in runs. Rules that fire write to an audit log that includes the originating incident identifier. Records that no rule matches proceed to a dummy LLM stand-in that routes some to accept and some to needs-review based on a signal the registry does not know about.
 
 The example is deliberately small. The structure matches the production pattern.
